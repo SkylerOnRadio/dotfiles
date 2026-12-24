@@ -2,5 +2,17 @@ import Quickshell
 import QtQuick
 
 ShellRoot {
-  Player {} 
+  PanelWindow {
+    anchors {
+      top: true
+      right: true
+      left: true
+    }
+
+    height: 60
+    color: "transparent"
+
+    Player {} 
+    TimePanel {}
+  }
 }

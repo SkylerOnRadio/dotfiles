@@ -1,24 +1,24 @@
 import Quickshell
 import QtQuick
 import QtQuick.Shapes
+import QtQuick.Layouts
 import qs
 
-PanelWindow {
+Item {
   anchors {
-    top: true
+    horizontalCenter: parent.horizontalCenter
   }
+
   implicitWidth: notch.width
   implicitHeight: notch.height
-  color: "transparent"
-
 
   Shape {
     id: notch
 
-    property real contentWidth: 324
+    property real contentWidth: 400
     property real contentHeight: 60
-    property real wingRadius: 36
-    property real cornerRadius: 14
+    property real wingRadius: 35
+    property real cornerRadius: 10
 
     readonly property real rc: Math.min(cornerRadius, height / 2)
     readonly property real rw: Math.min(wingRadius, height - rc)
@@ -71,25 +71,162 @@ PanelWindow {
     }
 
     Item {
+      id: player
+      property bool playing: false
+
       anchors {
         fill: parent
         leftMargin: notch.rw
         rightMargin: notch.rw
       }
 
-      AnimatedImage {
-        anchors {
-          left: parent.left
-          leftMargin: 8
-          verticalCenter: parent.verticalCenter
+      RowLayout {
+        anchors { 
+          fill: parent; leftMargin: 8; rightMargin: 16; 
         }
-        width: 70
-        height: 70
+        spacing: 8
 
-        source: Qt.resolvedUrl("./assets/Ado-Player.gif")
-        fillMode: Image.PreserveAspectFit
-        playing: true
-        asynchronous: true
+        AnimatedImage {
+          anchors {
+            bottom: parent.bottom
+          }
+
+          Layout.preferredWidth: 70
+          Layout.preferredHeight: 70
+
+          source: Qt.resolvedUrl("./assets/Ado-Player.gif")
+          fillMode: Image.PreserveAspectFit
+          playing: player.playing
+          asynchronous: true
+        }
+
+        Column {
+          Layout.fillWidth: true
+          spacing: 2
+
+          anchors {
+            horizontalCenter: parent.horizontalCenter
+          }
+
+          Text {
+            width: parent.width
+            text: "Evolutionary Biologist"
+
+            color: "#ffffff"
+            font.pixelSize: 15
+            textFormat: Text.PlainText
+
+            elide: Text.ElideRight
+          }
+
+          Text {
+            width: parent.width
+            text: "Clint's Reptiles"
+
+            color: Theme.tertiaryHighlight
+            font.bold: true
+            font.pixelSize: 13
+            textFormat: Text.PlainText
+
+            elide: Text.ElideRight
+          }
+        }
+
+        RowLayout {
+          anchors {
+            right: parent.right 
+            rightMargin: 8
+          }
+
+          Rectangle {
+            Layout.preferredWidth: 28
+            Layout.preferredHeight: 28
+            radius: 6
+
+            color: prevMouse.containsPress ? "#374151" 
+                 : prevMouse.containsMouse ? "#2d3748"
+                 : "transparent"
+
+            Text {
+              anchors.centerIn: parent
+              text: "󰒮"
+              color: Theme.tertiaryHighlight
+              font.pixelSize: 30
+            }
+
+            MouseArea {
+              id: prevMouse
+              anchors {
+                fill : parent
+              }
+              hoverEnabled: true
+              cursorShape: Qt.PointingHandCursor
+              onClicked: {
+                console.log("Play the previous song.") 
+              }
+            }
+          }
+
+          Rectangle {
+            Layout.preferredWidth: 28
+            Layout.preferredHeight: 28
+            radius: 6
+
+            color: playMouse.containsPress ? "#374151" 
+                 : playMouse.containsMouse ? "#2d3748"
+                 : "transparent"
+
+            Text {
+              anchors.centerIn: parent
+              text: player.playing? "" : ""
+              color: Theme.tertiaryHighlight
+              font.pixelSize: 30
+            }
+
+            MouseArea {
+              id: playMouse
+              anchors {
+                fill : parent
+              }
+              hoverEnabled: true
+              cursorShape: Qt.PointingHandCursor
+              onClicked: {
+                console.log("Play the song.")
+                player.playing = !player.playing 
+              }
+            }
+          }
+
+          Rectangle {
+            Layout.preferredWidth: 28
+            Layout.preferredHeight: 28
+            radius: 6
+
+            color: nextMouse.containsPress ? "#374151" 
+                 : nextMouse.containsMouse ? "#2d3748"
+                 : "transparent"
+
+            Text {
+              anchors.centerIn: parent
+              text: "󰒭"
+              color: Theme.tertiaryHighlight
+              font.pixelSize: 30
+            }
+
+            MouseArea {
+              id: nextMouse
+              anchors {
+                fill : parent
+              }
+              hoverEnabled: true
+              cursorShape: Qt.PointingHandCursor
+              onClicked: {
+                console.log("Play next song.")
+              }
+            }
+          }
+        }
+
       }
     }
   }
