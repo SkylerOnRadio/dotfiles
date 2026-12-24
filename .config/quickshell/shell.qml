@@ -14,5 +14,6 @@ ShellRoot {
 
     Player {} 
     TimePanel {}
+    Os {}
   }
 }
