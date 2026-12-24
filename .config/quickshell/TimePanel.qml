@@ -75,15 +75,17 @@ Item {
         spacing: 10
 
         ColumnLayout {
+          id: root
           Layout.fillWidth: true
           Layout.alignment: Qt.AlignVCenter
 
+          property string time: Qt.formatDateTime(systemClock.date, "hh:mm ap")
+          property string date: Qt.formatDateTime(systemClock.date, "d MMM yyyy")
+
           Text {
-            anchors {
-              right:  parent.right
-            }
+            anchors.horizontalCenter: parent.horizontalCenter
             width: parent.width
-            text: "Date"
+            text: root.date
 
             color: "#ffffff"
             font.bold: true
@@ -91,15 +93,18 @@ Item {
           }
 
           Text {
-            anchors {
-              right:  parent.right
-            }
+            anchors.horizontalCenter: parent.horizontalCenter
             width: parent.width
-            text: "Time"
+            text: root.time
 
             color: "#ffffff"
             font.bold: true
             font.pixelSize: 16
+          }
+
+          SystemClock {
+            id: systemClock
+            precision: SystemClock.Minutes
           }
         }
 

@@ -16,9 +16,9 @@ Item {
   Shape {
     id: notch
 
-    property real contentWidth: 40
+    property real contentWidth: 30
     property real contentHeight: 60
-    property real wingRadius: 25
+    property real wingRadius: 30
     property real cornerRadius: 15
 
     readonly property real rc: Math.min(cornerRadius, height / 2)
